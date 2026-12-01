@@ -7,19 +7,19 @@ const router = express.Router()
 
 
 
-router.post('/products', async (req, res) => {
+router.post('/products', checktoken, async (req, res) => {
     const { name, price, category } = req.body
     await Product.create({ name, price, categoryId: category })
     return res.status(201).json({ msg: 'Product is created.' })
 })
 
-router.post('/updateProducts', async (req, res) => {
+router.post('/updateProducts', checktoken, async (req, res) => {
     const { name, price, _id } = req.body
     await Product.findByIdAndUpdate(_id, { name, price })
     return res.status(200).json({ msg: 'Product is Updated.' })
 })
 
-router.post('/deleteProduct', async (req, res) => {
+router.post('/deleteProduct', checktoken, async (req, res) => {
     const { id } = req.body
     await Product.findByIdAndDelete(id)
     return res.status(200).json({ msg: 'Product is Deleted.' })

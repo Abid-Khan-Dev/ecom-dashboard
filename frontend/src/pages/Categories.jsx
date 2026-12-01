@@ -1,5 +1,6 @@
-import axios from "axios";
+
 import { useEffect, useState } from "react";
+import api from "../api/clientApi.js";
 
 function Categories() {
   const [showForm, setShowForm] = useState(false);
@@ -8,7 +9,8 @@ function Categories() {
   const [update, setUpdate] = useState('')
 
   const getCategories = async () => {
-    const { data } = await axios.get('http://localhost:4000/categories')
+    // const { data } = await axios.get('http://localhost:4000/categories', { withCredentials: true })  
+    const { data } = await api.get('/categories')
     setCategories(data)
   }
 
@@ -16,9 +18,9 @@ function Categories() {
   const handleSubmit = async () => {
 
     if (update) {
-      const { data } = await axios.post('http://localhost:4000/updateCategory', { name, _id: update._id })
+      const { data } = await api.post('/updateCategory', { name, _id: update._id })
     } else {
-      const { data } = await axios.post('http://localhost:4000/categories', { name })
+      const { data } = await api.post('/categories', { name })
     }
 
     getCategories()
@@ -37,7 +39,7 @@ function Categories() {
 
 
   const handleDelete = async (id) => {
-    const { data } = await axios.post('http://localhost:4000/deleteCategory', { id })
+    const { data } = await api.post('/deleteCategory', { id })
     getCategories()
   }
 
