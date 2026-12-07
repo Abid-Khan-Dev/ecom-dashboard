@@ -17,6 +17,9 @@ function Layout() {
         <Link to="/categories" className='block px-4 py-2 rounded text-gray-700 hover:bg-gray-200'>
           Categories
         </Link>
+        <Link to="/users" className='block px-4 py-2 rounded text-gray-700 hover:bg-gray-200'>
+          Users
+        </Link>
       </div>
       {/* Sidebar end */}
 

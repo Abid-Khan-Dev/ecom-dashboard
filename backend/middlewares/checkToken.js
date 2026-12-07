@@ -8,7 +8,10 @@ const checktoken = (req, res, next) => {
             return res.status(401).json({ msg: 'Token is required.' })
         }
         const decoded = jwt.verify(token, 'key@1234')
-        req.user = decoded.userId
+        req.user = {
+            userId: decoded.userId,
+            role: decoded.role
+        }
         console.log(decoded.userId);
         next()
     } catch (error) {

@@ -7,6 +7,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 import PublicRoutes from "./components/PublicRoutes";
+import Users from "./pages/Users";
 
 function App() {
 
@@ -24,6 +25,7 @@ function App() {
           <Route path="/" element={<Navigate to="/products" />} />
 
           <Route path="/products" element={<Products />} />
+          <Route path="/users" element={<Users />} />
 
           <Route path="/categories" element={<Categories />} />
         </Route>

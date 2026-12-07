@@ -2,7 +2,10 @@ import mongoose from "mongoose";
 
 
 const productSchema = new mongoose.Schema({
-    name: String,
+    name: {
+        type: String,
+        required: true
+    },
     price: Number,
     categoryId: {
         type: mongoose.Schema.Types.ObjectId,

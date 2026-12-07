@@ -4,6 +4,7 @@ import connectDb from './config/dbConnect.js'
 import productRoutes from './routes/productRoutes.js'
 import categoryRoutes from './routes/categoryRoutes.js'
 import authRoutes from './routes/authRoutes.js'
+import userRoutes from './routes/userRoutes.js'
 import cookieParser from 'cookie-parser'
 
 const app = express()
@@ -20,6 +21,7 @@ app.use(express.json())
 app.use('/', productRoutes)
 app.use('/', categoryRoutes)
 app.use('/', authRoutes)
+app.use('/', userRoutes)
 
 
 // ------------------------------Routes End-----------------
