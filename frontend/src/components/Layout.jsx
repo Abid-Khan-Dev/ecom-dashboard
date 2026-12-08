@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { Link, Outlet } from "react-router-dom";
 
 function Layout() {
+  let [user, SetUser] = useState(JSON.parse(localStorage.getItem('loginUser')))
   // const linkClass = ({ isActive }) =>
   //   `block px-4 py-2 rounded ${isActive ? "bg-gray-900 text-white" : "text-gray-700 hover:bg-gray-200"
   //   }`;
+
+  console.log(user, 'from layout');
 
   return (
     <div className="flex min-h-screen bg-gray-50">
@@ -17,9 +21,9 @@ function Layout() {
         <Link to="/categories" className='block px-4 py-2 rounded text-gray-700 hover:bg-gray-200'>
           Categories
         </Link>
-        <Link to="/users" className='block px-4 py-2 rounded text-gray-700 hover:bg-gray-200'>
+        {user?.role === 'admin' && <Link to="/users" className='block px-4 py-2 rounded text-gray-700 hover:bg-gray-200'>
           Users
-        </Link>
+        </Link>}
       </div>
       {/* Sidebar end */}
 

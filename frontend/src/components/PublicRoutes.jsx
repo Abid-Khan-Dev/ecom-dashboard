@@ -10,10 +10,14 @@ function PublicRoutes() {
 
     const getCategories = async () => {
         try {
-            const res = await api.get('/categories')
+            const res = await api.get('/currentUser')
+            console.log(res);
+
             if (res.status === 200) {
                 setCategories(res.data)
                 setIsLogin(true)
+
+
 
             }
             setLoading(false)

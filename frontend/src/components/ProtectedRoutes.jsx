@@ -10,8 +10,9 @@ function ProtectedRoutes() {
 
     const getCategories = async () => {
         try {
-            const res = await api.get('/categories')
+            const res = await api.get('/currentUser')
 
+            localStorage.setItem('loginUser', JSON.stringify(res.data))
             if (res.status === 200) {
                 setCategories(res.data)
                 setIsLogin(true)

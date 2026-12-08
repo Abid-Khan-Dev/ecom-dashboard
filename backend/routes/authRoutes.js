@@ -2,6 +2,7 @@ import express from 'express'
 import Product from '../models/Product.js'
 import User from '../models/User.js'
 import jwt from 'jsonwebtoken'
+import checktoken from '../middlewares/checkToken.js'
 
 const router = express.Router()
 
@@ -59,10 +60,11 @@ router.post('/login', async (req, res) => {
     }
 })
 
-// router.get('/products', async (req, res) => {
-
-//     return res.status(200).json(products)
-// })
+router.get('/currentUser', checktoken, async (req, res) => {
+    console.log(req.user);
+    const loggedInUser = await User.findById(req.user.userId).select('-password')
+    return res.status(200).json(loggedInUser)
+})
 
 
 
