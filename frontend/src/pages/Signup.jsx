@@ -6,7 +6,6 @@ function Signup() {
     const [data, setData] = useState({})
     const [name, setName] = useState('')
     const [email, setEmail] = useState('')
-    const [role, setRole] = useState('')
     const [password, setPassword] = useState('')
     const navigate = useNavigate()
 
@@ -18,7 +17,7 @@ function Signup() {
         // combineData.append('name', name)
 
 
-        const res = await axios.post('http://localhost:4000/signup', { name, email, password, role });
+        const res = await axios.post('http://localhost:4000/signup', { name, email, password });
         console.log(res);
         if (res.status === 201) {
             navigate('/login')
@@ -56,17 +55,7 @@ function Signup() {
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                 </div>
-                <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
-                    {/* Categories */}
-                    <select
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        name="" id="" onChange={(e) => setRole(e.target.value)}>
-                        <option  >Select a role</option>
-                        <option value="user">User</option>
-                        <option value="admin">Admin</option>
-                    </select>
-                </div>
+
 
 
                 <div>

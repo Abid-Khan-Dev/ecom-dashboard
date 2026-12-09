@@ -10,18 +10,26 @@ const mykeyPassword = 'key@1234'
 
 router.post('/signup', async (req, res) => {
     try {
-        const { name, email, password, role } = req.body
+        const { name, email, password } = req.body
         if (!name || !email || !password) {
             return res.status(400).json({ msg: 'All fields are required.' })
         }
-        const existingUser = await User.findOne({ email })
+        const existingUser = await User.findOne({ role: 'admin' })
 
         if (existingUser) {
-            return res.status(409).json({ msg: 'Email aready exists' })
+            return res.status(409).json({ msg: 'admin already exists' })
         }
 
 
-        await User.create({ name, email, password, role })
+        const newUser = await User.create({ name, email, password, role: 'admin' })
+
+
+        const token = jwt.sign({ userId: newUser._id, role: newUser.role }, mykeyPassword)
+
+        res.cookie('jwtToken', token, {
+            httpOnly: true,
+            sameSite: 'strict'
+        })
         return res.status(201).json({ msg: "User is Created." })
 
     } catch (error) {
@@ -33,7 +41,7 @@ router.post('/signup', async (req, res) => {
 
 router.post('/login', async (req, res) => {
     try {
-        const { email, password, role } = req.body
+        const { email, password } = req.body
         if (!email || !password) {
             return res.status(400).json({ msg: 'All fields are required.' })
         }
@@ -47,7 +55,7 @@ router.post('/login', async (req, res) => {
             return res.status(400).json({ msg: 'Password is not correct' })
         }
 
-        const token = jwt.sign({ userId: existingUser._id, role }, mykeyPassword)
+        const token = jwt.sign({ userId: existingUser._id, role: existingUser.role }, mykeyPassword)
         console.log(token);
         res.cookie('jwtToken', token, {
             httpOnly: true,

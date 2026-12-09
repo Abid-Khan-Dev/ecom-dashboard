@@ -1,14 +1,16 @@
+import { useEffect } from "react";
 import { useState } from "react";
 import { Link, Outlet } from "react-router-dom";
 
 function Layout() {
-  let [user, SetUser] = useState(JSON.parse(localStorage.getItem('loginUser')))
+  let [user, setUser] = useState({})
   // const linkClass = ({ isActive }) =>
   //   `block px-4 py-2 rounded ${isActive ? "bg-gray-900 text-white" : "text-gray-700 hover:bg-gray-200"
   //   }`;
 
-  console.log(user, 'from layout');
-
+  useEffect(() => {
+    setUser(JSON.parse(localStorage.getItem('loginUser')))
+  }, [])
   return (
     <div className="flex min-h-screen bg-gray-50">
 
