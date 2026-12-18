@@ -17,7 +17,7 @@ router.post('/updateUser', checktoken, async (req, res) => {
     await User.findByIdAndUpdate(_id, { name, email, password })
     return res.status(200).json({ msg: 'User is Updated.' })
 })
-
+// dsfsdfd
 router.post('/deleteUser', checktoken, async (req, res) => {
     const { id } = req.body
     await User.findByIdAndDelete(id)

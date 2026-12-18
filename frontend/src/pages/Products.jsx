@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from 'axios'
+import api from "../api/clientApi";
 function Products() {
   const [showForm, setShowForm] = useState(false);
 
@@ -16,21 +16,21 @@ function Products() {
 
 
   const getProducts = async () => {
-    const { data } = await axios.get('http://localhost:4000/products', { withCredentials: true })
+    const { data } = await api.get('/products')
     setProducts(data)
   }
 
   const getCategoriesFromBackend = async () => {
-    const { data } = await axios.get('http://localhost:4000/categories', { withCredentials: true })
+    const { data } = await api.get('/categories')
     setGetCategories(data)
   }
 
   const handleSubmit = async () => {
 
     if (update) {
-      const { data } = await axios.post('http://localhost:4000/updateProducts', { name, price, category, _id: update._id })
+      const { data } = await api.put(`/products/${update._id}`, { name, price, category })
     } else {
-      const { data } = await axios.post('http://localhost:4000/products', { name, price, category })
+      const { data } = await api.post('/products', { name, price, category })
     }
 
     getProducts()
@@ -50,7 +50,7 @@ function Products() {
 
 
   const handleDelete = async (id) => {
-    const { data } = await axios.post('http://localhost:4000/deleteProduct', { id })
+    const { data } = await api.delete(`/products/${id}`)
     getProducts()
   }
 

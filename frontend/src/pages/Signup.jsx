@@ -11,26 +11,14 @@ function Signup() {
 
     const handleSubmit = async () => {
 
-        // const combineData = new FormData()
-        // combineData.append('email', email)
-        // combineData.append('password', password)
-        // combineData.append('name', name)
-
-
         const res = await axios.post('http://localhost:4000/signup', { name, email, password });
         console.log(res);
         if (res.status === 201) {
             navigate('/login')
         }
 
-        // setData(data)
-        // alert(data)
     }
 
-    // const handleFile = (e) => {
-    //     // console.log(e.target.files[0]);
-    //     setImage(e.target.files[0])
-    // }
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
             <div className="w-full max-w-sm bg-white p-8 rounded-xl shadow-md space-y-5">

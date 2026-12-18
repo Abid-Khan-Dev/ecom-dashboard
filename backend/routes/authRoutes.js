@@ -5,7 +5,7 @@ import jwt from 'jsonwebtoken'
 import checktoken from '../middlewares/checkToken.js'
 
 const router = express.Router()
-
+// d
 const mykeyPassword = 'key@1234'
 
 router.post('/signup', async (req, res) => {
