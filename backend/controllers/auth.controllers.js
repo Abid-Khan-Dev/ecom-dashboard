@@ -2,6 +2,7 @@ import Product from '../models/Product.js'
 import User from '../models/User.js'
 import jwt from 'jsonwebtoken'
 
+const mykeyPassword = 'key@1234'
 
 export const signup = async (req, res) => {
     try {

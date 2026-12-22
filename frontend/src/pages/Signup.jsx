@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import axios from 'axios'
 import { Link, useNavigate } from 'react-router-dom'
+import api from '../api/clientApi'
 
 function Signup() {
     const [data, setData] = useState({})
@@ -34,7 +35,7 @@ function Signup() {
         // console.log(newobj, 'from submit');
 
 
-        const res = await axios.post('http://localhost:4000/signup', form);
+        const res = await api.post('/signup', form);
         console.log(res);
         if (res.status === 201) {
             navigate('/login')
