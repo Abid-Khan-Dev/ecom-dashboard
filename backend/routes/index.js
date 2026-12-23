@@ -2,7 +2,7 @@ import express from 'express'
 import productRoutes from './productRoutes.js'
 import categoryRoutes from './categoryRoutes.js'
 import authRoutes from './authRoutes.js'
-import userRoutes from './userRoutes.js'
+import userRoutes from './UserRoutes.js'
 
 const router = express.Router()
 
