@@ -10,7 +10,7 @@ const app = express()
 connectDb()
 
 app.use(cors({
-    origin: process.env.frontend,
+    origin: process.env.FRONTEND,
     credentials: true
 }))
 app.use(cookieParser())
