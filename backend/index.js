@@ -3,12 +3,14 @@ import cors from 'cors'
 import connectDb from './config/dbConnect.js'
 import allRoutes from './routes/index.js'
 import cookieParser from 'cookie-parser'
+import env from 'dotenv'
 
+env.config()
 const app = express()
 connectDb()
 
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: process.env.frontend,
     credentials: true
 }))
 app.use(cookieParser())
