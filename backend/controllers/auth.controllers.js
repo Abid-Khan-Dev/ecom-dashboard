@@ -53,7 +53,8 @@ export const login = async (req, res) => {
         console.log(token);
         res.cookie('jwtToken', token, {
             httpOnly: true,
-            sameSite: 'lax'
+            sameSite: 'lax',
+            secure: process.env.NODE_ENV === "production"
         })
         return res.status(200).json({ msg: "Successful." })
 
