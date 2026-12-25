@@ -2,7 +2,6 @@ import Product from '../models/Product.js'
 import User from '../models/User.js'
 import jwt from 'jsonwebtoken'
 
-const mykeyPassword = 'key@1234'
 
 export const signup = async (req, res) => {
     try {
@@ -50,11 +49,11 @@ export const login = async (req, res) => {
             return res.status(400).json({ msg: 'Password is not correct' })
         }
 
-        const token = jwt.sign({ userId: existingUser._id, role: existingUser.role }, mykeyPassword)
+        const token = jwt.sign({ userId: existingUser._id, role: existingUser.role }, process.env.JWT_SECRET)
         console.log(token);
         res.cookie('jwtToken', token, {
             httpOnly: true,
-            sameSite: 'strict'
+            sameSite: 'lax'
         })
         return res.status(200).json({ msg: "Successful." })
 
