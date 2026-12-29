@@ -6,7 +6,7 @@ const router = express.Router()
 
 
 
-router.post('/categories', checktoken, async (req, res) => {
+router.post('/', checktoken, async (req, res) => {
     const { name, price } = req.body
     await Category.create({ name, price })
     return res.status(201).json({ msg: 'Category is created.' })
@@ -25,7 +25,7 @@ router.post('/deleteCategory', checktoken, async (req, res) => {
 })
 
 
-router.get('/categories', checktoken, async (req, res) => {
+router.get('/', checktoken, async (req, res) => {
     try {
         const category = await Category.find()
         return res.status(200).json(category)
