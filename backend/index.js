@@ -8,7 +8,7 @@ import env from 'dotenv'
 env.config()
 const app = express()
 connectDb()
-
+app.use('/media', express.static('./uploads'))
 app.use(cors({
     origin: process.env.FRONTEND,
     credentials: true

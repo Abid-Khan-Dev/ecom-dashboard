@@ -27,8 +27,10 @@ export const getProducts = async (req, res) => {
 }
 export const createProduct = async (req, res) => {
     const { name, price, category } = req.body;
+    const file = req.file
+    console.log(file);
 
-    await Product.create({ name, price, categoryId: category })
+    await Product.create({ name, price, categoryId: category, image: file.filename })
     return res.status(201).json({ msg: 'Product is created.' })
 }
 

@@ -7,6 +7,7 @@ const productSchema = new mongoose.Schema({
         required: true
     },
     price: Number,
+    image: String,
     categoryId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'category'

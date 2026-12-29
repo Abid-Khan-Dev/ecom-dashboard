@@ -7,6 +7,7 @@ function Products() {
 
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
+  const [image, setImage] = useState(null);
   const [products, setProducts] = useState([]);
   const [category, setCategory] = useState('');
   const [update, setUpdate] = useState('')
@@ -26,11 +27,15 @@ function Products() {
   }
 
   const handleSubmit = async () => {
-
+    const allData = new FormData()
+    allData.append('name', name)
+    allData.append('price', price)
+    allData.append('category', category)
+    allData.append('image', image)
     if (update) {
       const { data } = await api.put(`/products/${update._id}`, { name, price, category })
     } else {
-      const { data } = await api.post('/products', { name, price, category })
+      const { data } = await api.post('/products', allData)
     }
 
     getProducts()
@@ -38,7 +43,10 @@ function Products() {
   };
 
 
-
+  const handleFile = (e) => {
+    // console.log();
+    setImage(e.target.files[0])
+  }
 
 
   const handleEdit = (data) => {
@@ -81,6 +89,15 @@ function Products() {
             placeholder="Name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            required
+            className="border rounded px-3 py-2"
+          />
+
+          <input
+            type="file"
+            placeholder="image"
+
+            onChange={handleFile}
             required
             className="border rounded px-3 py-2"
           />
@@ -131,6 +148,9 @@ function Products() {
               <td className="p-3">{product.name}</td>
               <td className="p-3">{product.price}</td>
               <td className="p-3">{product.categoryId.name}</td>
+              <td className="p-3">
+                <img src={`http://localhost:4000/media/${product.image}`} alt="" />
+              </td>
 
               <td className="p-3">
                 <span className="mr-6" onClick={() => handleEdit(product)}>Edit</span>
