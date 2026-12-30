@@ -1,5 +1,7 @@
 import Product from "../models/Product.js";
 import fs from 'fs'
+import cloudinary from '../config/cloudinary.js'
+
 
 export const getProducts = async (req, res) => {
     console.log(req.user, 'from get products');
@@ -25,14 +27,43 @@ export const getProducts = async (req, res) => {
     const products = await Product.find().populate('categoryId')
     return res.status(200).json(products)
 }
+
+
+
+
+
+
+
+
 export const createProduct = async (req, res) => {
     const { name, price, category } = req.body;
     const file = req.file
     console.log(file);
+    let imageOfCloudinary;
+    if (file.path) {
+        try {
+            const res = await cloudinary.uploader.upload(file.path)
+            console.log(res.secure_url);
+            imageOfCloudinary = res.secure_url
+            if (res.secure_url) {
+                fs.unlinkSync(file.path)
+            }
+        } catch (error) {
+            console.log(error);
+            return res.status(500).json({ msg: 'Try again later.' })
 
-    await Product.create({ name, price, categoryId: category, image: file.filename })
+        }
+    }
+
+    await Product.create({ name, price, categoryId: category, image: imageOfCloudinary })
     return res.status(201).json({ msg: 'Product is created.' })
 }
+
+
+
+
+
+
 
 export const updateProduct = async (req, res) => {
     const { name, price } = req.body

@@ -149,7 +149,7 @@ function Products() {
               <td className="p-3">{product.price}</td>
               <td className="p-3">{product.categoryId.name}</td>
               <td className="p-3">
-                <img src={`http://localhost:4000/media/${product.image}`} alt="" />
+                <img src={product.image} alt="" />
               </td>
 
               <td className="p-3">
